@@ -195,13 +195,16 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'EMC Professional',
-  tagline: 'EMC Professional',
-  mission: 'EMC Professional',
+  tagline: 'Practical emergency and continuity planning.',
+  mission:
+    'Our mission is to help businesses, local governments, schools, and families protect their people, prepare for uncertainty, and recover with confidence.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
-  description: 'EMC Professional',
-  shortDescription: 'EMC Professional',
+  description:
+    'EMC Professional helps businesses, local governments, schools and families protect their people, prepare for disruptions and recover with confidence through practical, structured planning.',
+  shortDescription:
+    'Practical emergency and continuity planning for businesses, schools and families.',
   url: 'https://emc-professional.com',
   twitterHandle: '',
   contactEmail: '',
