@@ -207,7 +207,7 @@ export const siteConfig: SiteConfig = {
     'Practical emergency and continuity planning for businesses, schools and families.',
   url: 'https://emc-professional.com',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'emconsult74@gmail.com',
   keywords: ['EMC Professional'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
@@ -226,7 +226,6 @@ export const siteConfig: SiteConfig = {
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
   pending: [
-    'email',
     'phone',
     'address',
     'ein',
