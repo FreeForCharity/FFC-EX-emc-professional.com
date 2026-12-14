@@ -119,7 +119,7 @@ function stripUntilStable(html, re) {
 }
 
 const URL_ATTRS =
-  /(\s(?:src|href|poster|action|data-src|data-bg|data-background|data-lazy-src)=)(["'])([^"']*)\2/gi;
+  /(\s(?:src|href|poster|action|data-src|data-bg|data-background|data-lazy-src|data-wphbdelayedstyle)=)(["'])([^"']*)\2/gi;
 const SRCSET_ATTRS = /(\s(?:srcset|data-srcset|data-lazy-srcset)=)(["'])([^"']*)\2/gi;
 
 /** Prefix a document-relative URL with `up`; leave absolute, root, fragment and scheme URLs. */
@@ -137,7 +137,8 @@ function lift(url, up) {
  * correct under a Pages basePath.
  */
 export function liftRelativeUrls(html, depth) {
-  const up = '../'.repeat(depth);
+  // A string is a fixed prefix (the 404 page, served at any depth, uses the site root).
+  const up = typeof depth === 'string' ? depth : '../'.repeat(depth);
   if (!up) return html;
   return String(html)
     .replace(URL_ATTRS, (m, a, q, v) => `${a}${q}${lift(v, up)}${q}`)
@@ -244,6 +245,22 @@ export function wrapPolicyPages(outDir) {
       if (!wrapped) continue;
       writeFileSync(p, wrapped);
       if (!done.includes(route)) done.push(route);
+    }
+  }
+  // GitHub Pages serves 404.html at whatever URL was asked for, so no relative
+  // prefix is right for it: anchor the shell's URLs at the site root instead
+  // (NEXT_PUBLIC_BASE_PATH is the github.io subpath, empty on the real domain).
+  const notFound = join(outDir, '404.html');
+  if (existsSync(notFound)) {
+    const page = readFileSync(notFound, 'utf8');
+    if (!page.includes(`id="${WRAP_MARKER}"`) && isNextBuilt(page)) {
+      const root = `${(process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/+$/, '')}/`;
+      let wrapped = wrapPolicyPage(shell, page, null, root);
+      if (wrapped) {
+        wrapped = wrapped.replace(/<\/title>/i, '</title><meta name="robots" content="noindex">');
+        writeFileSync(notFound, wrapped);
+        done.push('404');
+      }
     }
   }
   return done;

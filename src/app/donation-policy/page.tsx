@@ -8,11 +8,11 @@ import ContactEmail from '@/components/policy/ContactEmail'
 // The date this text last changed in substance. It merged the template's two
 // donation policies into this one (FFC footer standard: one donation policy per
 // site, branded to the site's own organization).
-const EFFECTIVE_DATE = 'October 14, 2026'
+const EFFECTIVE_DATE = 'December 14, 2026'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Donation Policy',
-  description: `Donation Policy for ${siteConfig.name}: tax deductibility, receipts, refunds and how donations are used`,
+  description: `Donation Policy for ${siteConfig.name}: ${siteConfig.name} does not accept donations`,
   path: '/donation-policy',
 })
 
@@ -50,90 +50,16 @@ export default function DonationPolicy() {
             <strong>Effective Date:</strong> {EFFECTIVE_DATE}
           </p>
           <p>
-            This policy explains how {name} accepts, acknowledges and uses donations, and what
-            donors can expect from us. It applies to every gift made to {name}, online or offline.
-          </p>
-
-          <h2 className={h2}>Tax Deductibility</h2>
-          {taxExempt ? (
-            <p>
-              {name} is a qualified 501(c)(3) nonprofit organization
-              {`${einClause}.`} Donations are tax-deductible to the full extent allowed by law.
-              Please consult your own tax advisor about how the law applies to your gift.
-            </p>
-          ) : (
-            <p>
-              {name}
-              {einClause} has not yet received IRS recognition as a 501(c)(3) organization, so
-              donations may not be tax-deductible. Please consult a tax advisor before claiming a
-              deduction.
-            </p>
-          )}
-
-          <h2 className={h2}>Use of Donations</h2>
-          <p>
-            Donations support {name}&apos;s mission and the administrative costs necessary to carry
-            it out: {siteConfig.mission}
-          </p>
-
-          <h2 className={h2}>Gifts We Accept</h2>
-          <p>
-            {name} gratefully accepts gifts of money through its donation page and by the other
-            methods it offers. Gifts of securities, real estate, vehicles or other property, and
-            in-kind goods or services are considered case by case: please contact us before making
-            one so we can confirm we are able to accept it.
+            {name} is a business, not a charity. It does not ask for or accept donations through
+            this website, and nothing paid to {name} is a charitable gift or tax-deductible as one.
           </p>
           <p>
-            {name} may decline any gift that does not fit its mission, that it cannot use or manage
-            responsibly, or that would expose it to legal or financial risk.
-          </p>
-
-          <h2 className={h2}>Receipts and Acknowledgment</h2>
-          <p>
-            Donations are processed securely through our payment partners. You will receive a
-            {taxExempt ? ' receipt for tax purposes' : ' receipt'} by email after your donation is
-            processed; gifts made by mail or in person are acknowledged in writing. Please keep your
-            receipt with your records. If you do not receive one, or need a copy, contact us.
-          </p>
-
-          <h2 className={h2}>Refunds</h2>
-          <p>
-            Donations are generally non-refundable. Refund requests, for example for a donation made
-            in error, may be granted at the discretion of {name}; contact us at{' '}
-            <ContactEmail className="text-primary underline" />. An approved refund is returned to
-            the original payment method, and any receipt issued for the refunded amount no longer
-            applies.
-          </p>
-
-          <h2 className={h2}>Donor Recognition</h2>
-          <p>
-            {name} recognizes donors publicly, for example on this website or in newsletters, only
-            with their consent. You may give anonymously, and we will honor that request.
-          </p>
-
-          <h2 className={h2}>Donor Privacy</h2>
-          <p>
-            Information you give us when you donate is used to process and acknowledge your gift and
-            to keep the records the law requires. It is stored securely and is not shared with third
-            parties except the payment partners that process your donation, or as required by law.
-            Our <Link href="/privacy-policy">Privacy Policy</Link> explains how we handle personal
-            information.
-          </p>
-
-          <h2 className={h2}>Conflicts of Interest</h2>
-          <p>
-            Anyone acting for {name} in accepting a gift must disclose any personal interest in it
-            and step aside from that decision.
-          </p>
-
-          <h2 className={h2}>Changes to This Policy</h2>
-          <p>
-            We may update this policy from time to time. The current version is always published on
-            this page with its effective date.
+            Fees for {name}&apos;s planning services are agreed directly with {name} and are
+            governed by that agreement. This website does not take payments.
           </p>
 
           <h2 className={h2}>Contact Us</h2>
-          <p>For questions about donations or this policy, please contact us:</p>
+          <p>For questions about this policy, please contact us:</p>
         </div>
         {/* Organization, public email, phone (only when published), city and
             state (the address provisioning writes from the application) and
