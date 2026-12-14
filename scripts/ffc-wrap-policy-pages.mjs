@@ -226,7 +226,12 @@ export function isNextBuilt(html) {
 export function wrapPolicyPages(outDir) {
   const shellPath = join(outDir, 'index.html');
   if (!existsSync(shellPath)) return [];
-  const shell = readFileSync(shellPath, 'utf8');
+  // The home page marks Home as the current menu item; policy pages and the
+  // 404 are not Home, so drop that highlight from the shell.
+  const shell = readFileSync(shellPath, 'utf8').replace(
+    /\s(?:current-menu-item|current_page_item|current-menu-ancestor|current_page_ancestor)(?=[\s"])/g,
+    ''
+  );
   const done = [];
   for (const route of POLICY_ROUTES) {
     // trailingSlash: true exports route/index.html; the default exports
