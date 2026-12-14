@@ -4,6 +4,8 @@ import { test, expect } from '@playwright/test'
 const OLD_HOST = 'emc-professional.com'
 const PAGES: string[] = [
   '/',
+  '/author/globaladmin/',
+  '/category/uncategorized/',
   '/contact-2/',
   '/documents/',
   '/faqs/',
