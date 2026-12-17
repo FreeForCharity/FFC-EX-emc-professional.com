@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     'EMC Professional helps businesses, local governments, schools and families protect their people, prepare for disruptions and recover with confidence through practical, structured planning.',
   shortDescription:
     'Practical emergency and continuity planning for businesses, schools and families.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://emc-professional.com',
   twitterHandle: '',
   contactEmail: 'emconsult74@gmail.com',
   keywords: ['EMC Professional'],
