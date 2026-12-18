@@ -39,26 +39,32 @@ match at both widths.
 
 ### PRs
 
-| PR  | What it does                                                                   | State at time of writing |
-| --- | ------------------------------------------------------------------------------ | ------------------------ |
-| #34 | Runs the clone smoke test in E2E (until merged, E2E runs zero tests)           | Checks pass; not merged  |
-| #35 | `/contact/` forwards to `/contact-2/` (meta refresh, link, canonical)          | Checks pass; not merged  |
-| #36 | Serves `/wp-content/uploads/2026/01/image.jpeg` at its original path           | Checks pass; not merged  |
-| #37 | Cookie policy no longer describes analytics and ad tools the site doesn't load | Open; not merged         |
-| #38 | Privacy policy: same correction in its GDPR and California sections            | Open; not merged         |
-| #39 | Cookie notice no longer says the site sets analytics cookies with consent      | Open; not merged         |
+| PR  | What it does                                                                   |
+| --- | ------------------------------------------------------------------------------ |
+| #34 | Runs the clone smoke test in E2E (before it, E2E ran zero tests)               |
+| #35 | `/contact/` forwards to `/contact-2/` (meta refresh, link, canonical)          |
+| #36 | Serves `/wp-content/uploads/2026/01/image.jpeg` at its original path           |
+| #37 | Cookie policy no longer describes analytics and ad tools the site doesn't load |
+| #38 | Privacy policy: same correction in its GDPR and California sections            |
+| #39 | Cookie notice no longer says the site sets analytics cookies with consent      |
+| #40 | Adds this log                                                                  |
 
-None of these were merged in round 1. Main is protected by a merge queue, and
-the session that ran this round can open PRs but can't add them to the queue,
-so they wait for someone with access to press "Merge when ready". Because
-nothing was merged, there was no deploy to verify.
+All seven were merged through the merge queue on 2026-12-18 between 01:16 and
+01:18 UTC. Main is protected by a merge queue that the session running this
+round can't use, so they were added to it by hand. The "Deploy to GitHub Pages" run
+for the merged main (commit `c519acf`) finished at 01:23 UTC and the
+post-deploy smoke test passed at 01:24 UTC.
+
+Checked afterwards on the github.io address in a browser: `/contact/` lands on
+`/contact-2/`; `/wp-content/uploads/2026/01/image.jpeg` loads (1024×1024); the
+cookie policy, privacy policy and cookie notice show the corrected wording.
 
 ### Blocks cutover
 
 - `/contact/` returns 404 on the copy; the live site redirects it to
-  `/contact-2/`. Fixed in #35 once merged.
+  `/contact-2/`. Fixed in #35; verified after deploy.
 - `/wp-content/uploads/2026/01/image.jpeg` returns 404 on the copy (it exists
-  only as `image.jpg`). Fixed in #36 once merged.
+  only as `image.jpg`). Fixed in #36; verified after deploy.
 
 ### Blocks cutover: FFC admin
 
@@ -75,7 +81,9 @@ nothing was merged, there was no deploy to verify.
 
 - The cookie policy, privacy policy and cookie notice described Google
   Analytics, Microsoft Clarity, the Meta Pixel and Google Ad Grants data
-  sharing, but the site configures none of them. Corrected in #37, #38 and #39.
+  sharing, but the site configures none of them. Both policies also promised a
+  "Do Not Sell or Share" footer link and said the site reads Global Privacy
+  Control; the copy has neither. Corrected in #37, #38 and #39.
   These aren't parity differences (the live site doesn't have these pages), but
   they were statements that aren't true for this site.
 - The privacy policy's section 3.3 still describes WordPress comment, login and
@@ -84,7 +92,7 @@ nothing was merged, there was no deploy to verify.
 - `/feed/` on the live site is an RSS feed whose only item is the WordPress
   "Hello world!" demo post. The copy has no feed. Nothing of value is lost.
 - `/wp-sitemap.xml` returns 404 on the live site too. The copy generates its own
-  `sitemap.xml`. Once #35 is merged, that sitemap also lists `/contact/`, which
+  `sitemap.xml`. Since #35, that sitemap also lists `/contact/`, which
   is `noindex` with a canonical to `/contact-2/`; harmless.
 - The live Contact page's Email button points at `emconsult74@gamil.com` (a
   typo); the copy uses `emconsult74@gmail.com`, like the rest of the live site.
@@ -93,6 +101,9 @@ nothing was merged, there was no deploy to verify.
   2026-12-14 04:55 UTC. The five deploys after it, the latest on 2026-12-14 at
   08:33 UTC, all succeeded, and each was followed by a passing post-deploy smoke
   test. Left open for whoever owns it to close.
+- The privacy policy's California section reads "EMC Professionalhas never
+  received" (a missing space after the name). Small wording fix for a later
+  round.
 - Owner questions on issue #22: "Hello world!", its category and author pages
   and the empty Documents page are WordPress leftovers (already there); the
   newsletter signup became an email link, and several buttons and resource lists
@@ -101,7 +112,5 @@ nothing was merged, there was no deploy to verify.
 
 ### Still open after round 1
 
-- Merge #34 to #39, then verify the deploy on the github.io address (`/contact/`
-  forwards, `image.jpeg` loads, policy wording and cookie notice updated).
 - Run the real safety header check.
 - Owner answers on issue #22.
