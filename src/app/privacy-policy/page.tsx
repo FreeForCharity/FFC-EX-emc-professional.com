@@ -350,7 +350,7 @@ export default function PrivacyPolicy() {
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>How consent works, in plain language.</strong> This site loads no analytics or
             advertising tags, so there is nothing for the cookie banner to switch on. The banner
-            still records your choice, and you can change it at any time via the Cookie Preferences
+            still records your choice, and you can change it at any time via the Cookie settings
             link in the footer. (Visitors in Switzerland are protected by Switzerland&apos;s Federal
             Act on Data Protection (FADP) rather than the GDPR; the treatment described here is the
             same either way.) See our{' '}
@@ -399,19 +399,10 @@ export default function PrivacyPolicy() {
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>How to opt out.</strong> Because we neither sell nor share personal information,
-            there is nothing to opt out of today. You can still record an opt-out with the{' '}
-            <em>Do Not Sell or Share My Personal Information</em> link in the site footer, and we
-            honor the Global Privacy Control (GPC): if your browser or an extension sends that
-            signal we treat it as an opt-out automatically. Either one would apply to any
-            advertising tool added in future.
-          </p>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            One limit on recording an opt-out. We record your choice in your browser&apos;s own
-            storage, and some private-browsing modes refuse to let us write anything there. When
-            that happens the opt-out still takes effect for the rest of your visit — nothing we do
-            can quietly undo it — but there is nowhere to remember it, so you may need to make it
-            again on a later visit. A browser sending Global Privacy Control needs no record at all:
-            we read that signal fresh on every page.
+            there is nothing to opt out of, so this site has no opt-out link. If we ever add a tool
+            that would sell or share personal information, we will update this policy first, add a{' '}
+            <em>Do Not Sell or Share My Personal Information</em> link, and honor the Global Privacy
+            Control (GPC) signal as an opt-out.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             We do not knowingly collect or sell the personal information of anyone under 16. We do
@@ -422,20 +413,18 @@ export default function PrivacyPolicy() {
             <strong>Your rights.</strong> You have the right to: know what personal information we
             collect, use, and disclose, and to access it; delete personal information we collected
             from you; correct inaccurate personal information; opt out of the sale or sharing of
-            personal information (we do neither, but the footer link or a Global Privacy Control
-            signal records your choice); limit the use of sensitive personal information; and not be
-            discriminated against for exercising any of these rights, which means opting out does
-            not change what this site offers you.
+            personal information (we do neither, so there is nothing to opt out of); limit the use
+            of sensitive personal information; and not be discriminated against for exercising any
+            of these rights, which means opting out does not change what this site offers you.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>Opt-out preference signals (Global Privacy Control / Do Not Track).</strong>{' '}
-            This site reads the Global Privacy Control (GPC) signal and treats it as an opt-out of
-            the sale or sharing of personal information. Because GPC is a statutory signal, this
-            site does not override it: if your browser sends it, the opt-out stands even if you also
-            press Accept. This site does not sell or share personal information and loads no
-            analytics, session-recording or advertising tools, so there is nothing further for GPC
-            to switch off. Do Not Track (DNT) is a separate, deprecated signal with no agreed
-            meaning; this site loads no tracking for it to act on.
+            This site does not sell or share personal information and loads no analytics,
+            session-recording or advertising tools, so there is nothing for a Global Privacy Control
+            (GPC) signal to switch off. If that ever changes, we will treat GPC as an opt-out of the
+            sale or sharing of personal information, and pressing Accept will not override it. Do
+            Not Track (DNT) is a separate, deprecated signal with no agreed meaning; this site loads
+            no tracking for it to act on.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>Exercising your rights.</strong> Submit a request to{' '}
