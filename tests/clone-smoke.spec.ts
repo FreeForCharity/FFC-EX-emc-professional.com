@@ -59,3 +59,12 @@ for (const path of PAGES) {
     for (const e of errors) test.info().annotations.push({ type: 'pageerror', description: e })
   })
 }
+
+// The live site redirects /contact/ to /contact-2/. GitHub Pages cannot
+// redirect, so public/contact/index.html forwards with a meta refresh. Old
+// links to /contact/ must keep reaching the contact page after DNS cutover.
+test('old /contact/ address forwards to /contact-2/', async ({ page }) => {
+  await page.goto('/contact/')
+  await expect(page).toHaveURL(/\/contact-2\/$/)
+  await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
+})
