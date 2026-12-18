@@ -198,11 +198,11 @@ export default function CookiePolicy() {
             </li>
           </ol>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            This site reads the Global Privacy Control (GPC) signal and treats it as an opt-out of
-            the sale or sharing of personal information. This site does not sell or share personal
-            information and shares no data with advertisers, so there is nothing further for GPC to
-            switch off. Do Not Track (DNT) is a separate, deprecated signal with no agreed meaning;
-            this site loads no tracking for it to act on.
+            This site does not sell or share personal information and shares no data with
+            advertisers, so there is nothing for a Global Privacy Control (GPC) signal to switch
+            off. If that ever changes, we will treat GPC as an opt-out of the sale or sharing of
+            personal information. Do Not Track (DNT) is a separate, deprecated signal with no agreed
+            meaning; this site loads no tracking for it to act on.
           </p>
 
           {/* Section 6 */}
