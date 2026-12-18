@@ -148,9 +148,9 @@ export default function CookiePolicy() {
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             When you first visit our website, you&apos;ll see a cookie consent banner where you can
-            accept, decline or customize cookies. Whatever you choose is remembered. Because this
-            site loads no analytics or marketing tools, the only cookie set either way is the one
-            that stores your choice.
+            accept or decline cookies. Whatever you choose is remembered. Because this site loads no
+            analytics or marketing tools, the only cookie set either way is the one that stores your
+            choice.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
             <strong>4.2 Browser Settings</strong>
