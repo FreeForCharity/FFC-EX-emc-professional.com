@@ -393,8 +393,9 @@ export default function PrivacyPolicy() {
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>We do not share your personal information for advertising.</strong> This site
-            runs no advertising and loads no advertising tags, so no data from your visit is sent to
-            Google or any other advertiser.
+            runs no advertising and loads no advertising or conversion-tracking tags, so no
+            advertising or conversion data from your visit is sent to Google or any other
+            advertiser.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>How to opt out.</strong> Because we neither sell nor share personal information,
