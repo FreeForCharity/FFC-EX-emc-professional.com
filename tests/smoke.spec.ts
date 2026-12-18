@@ -77,7 +77,8 @@ test.describe('Post-deploy smoke tests', () => {
   test('old contact/ address forwards to contact-2/', async ({ page }) => {
     await page.goto('contact/')
     await expect(page).toHaveURL(/\/contact-2\/$/)
-    await expect(page.locator('footer')).toBeVisible()
+    // contact-2 has two <footer>s (WordPress's and FFC's), so target FFC's.
+    await expect(page.locator('#ffc-standard-footer')).toBeVisible()
   })
 
   test('footer renders with all sections', async ({ page }) => {
