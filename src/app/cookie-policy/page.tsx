@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 // Update this date when the policy changes
-const LAST_UPDATED = 'August 30, 2026'
+const LAST_UPDATED = 'December 18, 2026'
 
 export default function CookiePolicy() {
   return (
@@ -56,18 +56,11 @@ export default function CookiePolicy() {
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               Remember your cookie consent preferences
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Understand how you use our website (in the EEA, the UK and Switzerland only after you
-              opt in — see section 3.3)
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Analyze website traffic and user behavior (in the EEA, the UK and Switzerland only
-              after you opt in — see section 3.3)
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Improve our website and user experience
-            </li>
           </ul>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            This site does not use analytics, session-recording or advertising tools, so it sets no
+            cookies for those purposes.
+          </p>
 
           {/* Section 3 */}
           <ol className="list-decimal list-inside pb-[1em]" start={3}>
@@ -120,187 +113,22 @@ export default function CookiePolicy() {
             <strong>3.3 Analytics Cookies</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies help us understand how visitors interact with our website by collecting
-            and reporting information anonymously. We use this information to improve our website
-            and user experience.
+            None. This site loads no analytics or session-recording tools, such as Google Analytics
+            or Microsoft Clarity, so it sets no analytics cookies.
           </p>
-          <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4">
-            <p className="text-sm text-[#333] mb-2">
-              <strong>When we ask permission first</strong>
-            </p>
-            <p className="text-sm text-[#666] mb-2">
-              Where you are decides this. In the European Economic Area, the United Kingdom and
-              Switzerland, Google Analytics sets{' '}
-              <strong>
-                no analytics or advertising cookies and collects no identifiers from your device
-              </strong>{' '}
-              until you accept. It still counts your visit in an aggregate, cookie-free way so we
-              know how many people used the site — that measurement cannot be tied back to you or to
-              your next visit.
-            </p>
-            <p className="text-sm text-[#666] mb-2">
-              Everywhere else, including the United States, the cookies listed below are set from
-              your first page view without requiring your prior opt-in, because no law there
-              requires us to ask first. The cookie banner is still shown, and declining turns them
-              off. Advertising data is also shared with Google in those regions to measure our
-              Google Ad Grants search ads — you can stop that with the{' '}
-              <strong>Do Not Sell or Share My Personal Information</strong> link in our footer or by
-              sending a Global Privacy Control signal. Wherever you are, you can turn analytics off
-              at any time using the Cookie Preferences link in our footer, and we will delete the
-              cookies listed below when you do.
-            </p>
-            <p className="text-sm text-[#666]">
-              <strong>Microsoft Clarity is different.</strong> It records how visitors move through
-              pages, so it runs <strong>only if you explicitly accept</strong> analytics cookies —
-              everywhere in the world, not just in Europe. Declining, or simply not answering the
-              banner, keeps it off.
-            </p>
-          </div>
-
-          {/* Google Analytics */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Google Analytics</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              Google Analytics is a web analytics service offered by Google that tracks and reports
-              website traffic. We use Google Analytics to understand how users interact with our
-              website.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_ga</td>
-                    <td className="py-2 pr-4 text-[#666]">Distinguishes unique users</td>
-                    <td className="py-2 text-[#666]">2 years</td>
-                  </tr>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_ga_*</td>
-                    <td className="py-2 pr-4 text-[#666]">Maintains session state</td>
-                    <td className="py-2 text-[#666]">2 years</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">_gid</td>
-                    <td className="py-2 pr-4 text-[#666]">Distinguishes users</td>
-                    <td className="py-2 text-[#666]">24 hours</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://policies.google.com/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://policies.google.com/privacy
-              </a>
-            </p>
-          </div>
-
-          {/* Microsoft Clarity */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Microsoft Clarity</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              Microsoft Clarity is a user behavior analytics tool that helps us understand how users
-              interact with our website through session recordings and heatmaps.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_clck</td>
-                    <td className="py-2 pr-4 text-[#666]">Persists Clarity User ID</td>
-                    <td className="py-2 text-[#666]">1 year</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">_clsk</td>
-                    <td className="py-2 pr-4 text-[#666]">Session cookie</td>
-                    <td className="py-2 text-[#666]">1 day</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://privacy.microsoft.com/en-us/privacystatement"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://privacy.microsoft.com/privacystatement
-              </a>
-            </p>
-          </div>
 
           {/* 3.4 Marketing Cookies */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.4 Marketing Cookies (Requires Consent)</strong>
+            <strong>3.4 Marketing Cookies</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies are used to track visitors across websites. The intention is to display
-            ads that are relevant and engaging for users and thereby more valuable for publishers
-            and advertisers.
+            None. This site runs no advertising, loads no advertising or marketing tags, such as the
+            Meta Pixel, and shares no visitor data with advertisers.
           </p>
-
-          {/* Meta Pixel */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">Meta Pixel (Facebook Pixel)</h4>
-            <p className="text-sm mb-2 text-[#666]">
-              The Meta Pixel is an analytics tool that helps us measure the effectiveness of
-              advertising by understanding the actions people take on our website.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_fbp</td>
-                    <td className="py-2 pr-4 text-[#666]">Tracks user behavior for advertising</td>
-                    <td className="py-2 text-[#666]">3 months</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">fr</td>
-                    <td className="py-2 pr-4 text-[#666]">Enables ad delivery and targeting</td>
-                    <td className="py-2 text-[#666]">3 months</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://www.facebook.com/privacy/policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://www.facebook.com/privacy/policy/
-              </a>
-            </p>
-          </div>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            If we ever add analytics or advertising tools, we will update this policy before they
+            are turned on and ask for your consent where the law requires it.
+          </p>
 
           {/* Section 4 */}
           <ol className="list-decimal list-inside pb-[1em]" start={4}>
@@ -319,20 +147,11 @@ export default function CookiePolicy() {
             <strong>4.1 Cookie Consent Banner</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            When you first visit our website, you&apos;ll see a cookie consent banner. You can:
+            When you first visit our website, you&apos;ll see a cookie consent banner where you can
+            accept, decline or customize cookies. Whatever you choose is remembered. Because this
+            site loads no analytics or marketing tools, the only cookie set either way is the one
+            that stores your choice.
           </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Accept All:</strong> Allow all cookies including analytics and marketing
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Decline All:</strong> Only essential cookies will be used
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Customize:</strong> Choose which types of cookies you want to allow
-            </li>
-          </ul>
-
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
             <strong>4.2 Browser Settings</strong>
           </p>
@@ -366,32 +185,9 @@ export default function CookiePolicy() {
             <strong>4.3 Opt-Out Links</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            You can opt out of specific third-party cookies:
+            Because this site loads no third-party analytics or advertising tools, there are no
+            third-party cookies to opt out of.
           </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Google Analytics:</strong>{' '}
-              <a
-                href="https://tools.google.com/dlpage/gaoptout"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                Google Analytics Opt-out Browser Add-on
-              </a>
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Meta (Facebook):</strong>{' '}
-              <a
-                href="https://www.facebook.com/settings/?tab=ads"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                Facebook Ad Settings
-              </a>
-            </li>
-          </ul>
 
           {/* Section 5 */}
           <ol className="list-decimal list-inside pb-[1em]" start={5}>
@@ -403,19 +199,10 @@ export default function CookiePolicy() {
           </ol>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             This site reads the Global Privacy Control (GPC) signal and treats it as an opt-out of
-            advertising data sharing. The check runs before any Google tag loads, so a browser
-            sending GPC has no new advertising cookie set, and any left on your device by an earlier
-            visit are deleted when the page&apos;s consent code runs. We do share advertising data
-            with Google to measure our Google Ad Grants search ads, which California law may treat
-            as &ldquo;sharing&rdquo; for cross-context behavioral advertising, so there is a real
-            opt-out to exercise — GPC exercises it automatically, and so does the{' '}
-            <strong>Do Not Sell or Share My Personal Information</strong> link in the footer. Do Not
-            Track (DNT) is a separate, deprecated signal with no agreed meaning, and we do not act
-            on it. GPC opts you out of sale and sharing, not of basic analytics: outside the EEA,
-            the UK and Switzerland analytics cookies are set automatically, and you can turn them
-            off at any time via the Cookie Preferences link in the footer — we delete the cookies
-            this site set when you do. Session recording (Microsoft Clarity) and marketing tags
-            (Meta Pixel) load only after your explicit opt-in, everywhere in the world.
+            the sale or sharing of personal information. This site does not sell or share personal
+            information and shares no data with advertisers, so there is nothing further for GPC to
+            switch off. Do Not Track (DNT) is a separate, deprecated signal with no agreed meaning;
+            this site loads no tracking for it to act on.
           </p>
 
           {/* Section 6 */}
