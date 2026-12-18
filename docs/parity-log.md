@@ -93,10 +93,11 @@ nothing was merged, there was no deploy to verify.
   2026-12-14 04:55 UTC. The five deploys after it, the latest on 2026-12-14 at
   08:33 UTC, all succeeded, and each was followed by a passing post-deploy smoke
   test. Left open for whoever owns it to close.
-- Owner questions already on issue #22: the newsletter signup became an email
-  link; "Hello world!", its category and author pages and the empty Documents
-  page are WordPress leftovers; several buttons and resource lists on `/guide/`,
-  `/faqs/` and `/resources/` link nowhere, on the live site too.
+- Owner questions on issue #22: "Hello world!", its category and author pages
+  and the empty Documents page are WordPress leftovers (already there); the
+  newsletter signup became an email link, and several buttons and resource lists
+  on `/guide/`, `/faqs/` and `/resources/` link nowhere, on the live site too
+  (both added to #22 in round 1, since they weren't on it yet).
 
 ### Still open after round 1
 
