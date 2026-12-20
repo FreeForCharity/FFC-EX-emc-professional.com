@@ -98,6 +98,13 @@ describe('sitemap.ts', () => {
       false
     )
     expect(isNoindex('<meta name="robots" content="max-snippet:-1, noindexable">')).toBe(false)
+    // Spaces separate directives as well as commas.
+    expect(isNoindex('<meta name="robots" content="noindex nofollow">')).toBe(true)
+    expect(isNoindex('<meta name="robots" content="max-image-preview:large\tnoindex">')).toBe(true)
+    expect(isNoindex('<meta name="robots" content="index follow">')).toBe(false)
+    expect(
+      isNoindex('<meta name="robots" content="unavailable_after: 25 Jun 2027 15:00:00 PST">')
+    ).toBe(false)
     expect(isNoindex('<meta name="robots-note" content="noindex">')).toBe(false)
     expect(isNoindex('<meta data-name="robots" content="noindex">')).toBe(false)
   })

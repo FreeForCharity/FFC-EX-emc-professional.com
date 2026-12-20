@@ -60,15 +60,17 @@ function attributesOf(tag: string): Map<string, string> {
  *
  * Only a real robots meta tag counts (not one inside a comment, script or
  * style), and only the directives in its content attribute: "noindex", or
- * "none", which means noindex and nofollow.
+ * "none", which means noindex and nofollow. Directives are meant to be
+ * comma-separated, but "noindex nofollow" is common, so spaces separate them
+ * too.
  */
 export function isNoindex(html: string): boolean {
   return (html.replace(NOT_MARKUP, '').match(META_TAG) ?? []).some((tag) => {
     const attributes = attributesOf(tag)
     if (attributes.get('name')?.trim().toLowerCase() !== 'robots') return false
     return (attributes.get('content') ?? '')
-      .split(',')
-      .some((directive) => ['noindex', 'none'].includes(directive.trim().toLowerCase()))
+      .split(/[\s,]+/)
+      .some((directive) => ['noindex', 'none'].includes(directive.toLowerCase()))
   })
 }
 
