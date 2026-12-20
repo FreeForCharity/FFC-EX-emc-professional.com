@@ -102,6 +102,20 @@ describe('sitemap.ts', () => {
     expect(isNoindex('<meta data-name="robots" content="noindex">')).toBe(false)
   })
 
+  it('ignores robots tags that are not real markup', () => {
+    const noindex = '<meta name="robots" content="noindex">'
+    const index = '<meta name="robots" content="index, follow">'
+    expect(isNoindex(`<!-- ${noindex} -->${index}`)).toBe(false)
+    expect(isNoindex(`<!--\n${noindex}\n-->`)).toBe(false)
+    expect(isNoindex(`<script>document.write('${noindex}')</script>${index}`)).toBe(false)
+    expect(isNoindex(`<script type="text/template">${noindex}</SCRIPT >`)).toBe(false)
+    expect(isNoindex(`<style>/* ${noindex} */</style>`)).toBe(false)
+    expect(isNoindex(`<!-- unclosed ${noindex}`)).toBe(false)
+    // A comment or script elsewhere on the page doesn't hide a real tag.
+    expect(isNoindex(`<!-- note -->${noindex}`)).toBe(true)
+    expect(isNoindex(`<script src="a.js"></script>${noindex}<script>var x</script>`)).toBe(true)
+  })
+
   // Discovery is what the first three tests are really asserting, and all of
   // them pass vacuously on an empty list. This is the case that fails when the
   // walk silently stops finding anything.

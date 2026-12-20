@@ -40,6 +40,11 @@ const NOT_A_PAGE_DIR = /^[._]/
 const META_TAG = /<meta\b(?:"[^"]*"|'[^']*'|[^"'>])*>/gi
 const ATTRIBUTE = /([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g
 
+// Text in the page that only looks like markup: HTML comments, and the contents
+// of <script> and <style> blocks. An unclosed one runs to the end of the page,
+// as in a browser.
+const NOT_MARKUP = /<!--[\s\S]*?(?:-->|$)|<(script|style)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi
+
 function attributesOf(tag: string): Map<string, string> {
   const attributes = new Map<string, string>()
   for (const [, name, double, single, bare] of tag.matchAll(ATTRIBUTE)) {
@@ -53,11 +58,12 @@ function attributesOf(tag: string): Map<string, string> {
  * page in the sitemap sends them a contradictory signal. Here that is the
  * WordPress author archive and the /contact/ forwarding page.
  *
- * Only a robots meta tag counts, and only the directives in its content
- * attribute: "noindex", or "none", which means noindex and nofollow.
+ * Only a real robots meta tag counts (not one inside a comment, script or
+ * style), and only the directives in its content attribute: "noindex", or
+ * "none", which means noindex and nofollow.
  */
 export function isNoindex(html: string): boolean {
-  return (html.match(META_TAG) ?? []).some((tag) => {
+  return (html.replace(NOT_MARKUP, '').match(META_TAG) ?? []).some((tag) => {
     const attributes = attributesOf(tag)
     if (attributes.get('name')?.trim().toLowerCase() !== 'robots') return false
     return (attributes.get('content') ?? '')
