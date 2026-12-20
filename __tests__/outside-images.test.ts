@@ -14,6 +14,8 @@ import path from 'path'
 const PUBLIC = path.join(process.cwd(), 'public')
 const IMAGE_HOSTS =
   /https?:(?:\\?\/){2}(?:[\w-]+\.)*(?:unsplash|gravatar)\.com\\?\/(?:photo-|avatar\\?\/)/g
+const STORED_PICTURE =
+  /(?:((?:\.\.\/)+)|https:(?:\\?\/){2}emc-professional\.com\\?\/)_ffc-assets\\?\/external\\?\/([\w.-]+)/g
 const IMG_TAG = /<(?:img|source)\b[^>]*>/gi
 const OUTSIDE_SRC = /\b(?:data-)?src(?:set)?=["'](?:https?:)?\/\/[^"']+/gi
 
@@ -40,12 +42,21 @@ describe('outside images', () => {
     expect(found).toEqual([])
   })
 
+  // Pages use relative paths ("../_ffc-assets/external/x.webp"). The author
+  // page's structured data needs a full address on the site's own domain, which
+  // is JSON-escaped there ("https:\/\/emc-professional.com\/_ffc-assets\/...").
   it('has a file for every stored picture the pages use', () => {
-    const missing = files.flatMap((f) => {
+    const refs = files.flatMap((f) => {
       const text = fs.readFileSync(path.join(PUBLIC, f), 'utf8')
-      const refs = text.match(/(?:\.\.\/)+_ffc-assets\/external\/[\w.-]+/g) ?? []
-      return refs.filter((ref) => !fs.existsSync(path.join(PUBLIC, path.dirname(f), ref)))
+      return [...text.matchAll(STORED_PICTURE)].map(([ref, up, name]) => ({
+        ref: `${f}: ${ref}`,
+        absolute: up === undefined,
+        file: up
+          ? path.join(PUBLIC, path.dirname(f), up, '_ffc-assets', 'external', name)
+          : path.join(PUBLIC, '_ffc-assets', 'external', name),
+      }))
     })
-    expect(missing).toEqual([])
+    expect(refs.some((r) => r.absolute)).toBe(true)
+    expect(refs.filter((r) => !fs.existsSync(r.file)).map((r) => r.ref)).toEqual([])
   })
 })
