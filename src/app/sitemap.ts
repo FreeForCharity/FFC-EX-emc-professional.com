@@ -12,7 +12,7 @@
 // version asserted in a unit test — the sitemap cannot silently fall behind
 // what is published — becomes structural here, because there is no second copy
 // of the truth to drift from.
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
@@ -35,8 +35,20 @@ export const PUBLIC_DIR = join(process.cwd(), 'public')
 const NOT_A_PAGE_DIR = /^[._]/
 
 /**
+ * Whether a captured page asks search engines not to index it. Listing such a
+ * page in the sitemap sends them a contradictory signal. Here that is the
+ * WordPress author archive and the /contact/ forwarding page.
+ */
+export function isNoindex(html: string): boolean {
+  return (html.match(/<meta\b[^>]*>/gi) ?? []).some(
+    (tag) => /\bname=["']?robots\b/i.test(tag) && /\bnoindex\b/i.test(tag)
+  )
+}
+
+/**
  * Every directory under public/ that owns an index.html, expressed as the URL
- * path a static host serves it at ('/', '/about-us', '/a/b').
+ * path a static host serves it at ('/', '/about-us', '/a/b'). Pages marked
+ * noindex are left out.
  */
 export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): string[] {
   // Typed explicitly rather than left to inference. TypeScript's evolving-`any`
@@ -55,7 +67,9 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
   const out: string[] = []
   for (const entry of entries) {
     if (entry.isFile() && entry.name === 'index.html') {
-      out.push(prefix === '' ? '/' : prefix)
+      if (!isNoindex(readFileSync(join(dir, entry.name), 'utf8'))) {
+        out.push(prefix === '' ? '/' : prefix)
+      }
     }
     if (entry.isDirectory()) {
       if (NOT_A_PAGE_DIR.test(entry.name)) continue

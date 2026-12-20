@@ -14,7 +14,12 @@
 // covers rather more: every captured page, not eight template ones.
 import fs from 'fs'
 import path from 'path'
-import sitemap, { routes, discoverExportedPages, PUBLIC_DIR } from '../../src/app/sitemap'
+import sitemap, {
+  routes,
+  discoverExportedPages,
+  isNoindex,
+  PUBLIC_DIR,
+} from '../../src/app/sitemap'
 import { siteConfig } from '../../src/lib/site.config'
 
 describe('sitemap.ts', () => {
@@ -63,6 +68,24 @@ describe('sitemap.ts', () => {
     }
   })
 
+  // A noindex page in the sitemap tells search engines two opposite things.
+  it('leaves out pages marked noindex', () => {
+    const paths = routes.map((r) => r.path)
+    for (const page of ['/contact', '/author/globaladmin']) {
+      const html = fs.readFileSync(path.join(PUBLIC_DIR, page, 'index.html'), 'utf8')
+      expect(isNoindex(html)).toBe(true)
+      expect(paths).not.toContain(page)
+    }
+    expect(paths).toContain('/contact-2')
+  })
+
+  it('reads noindex only from the robots meta tag', () => {
+    expect(isNoindex('<meta name="robots" content="noindex, follow" />')).toBe(true)
+    expect(isNoindex("<meta content='noindex' name='robots'>")).toBe(true)
+    expect(isNoindex('<meta name="robots" content="max-image-preview:large" />')).toBe(false)
+    expect(isNoindex('<meta name="description" content="noindex" /><p>noindex</p>')).toBe(false)
+  })
+
   // Discovery is what the first three tests are really asserting, and all of
   // them pass vacuously on an empty list. This is the case that fails when the
   // walk silently stops finding anything.
@@ -70,7 +93,8 @@ describe('sitemap.ts', () => {
     const onDisk = fs
       .readdirSync(PUBLIC_DIR, { withFileTypes: true })
       .filter((e) => e.isDirectory() && !/^[._]/.test(e.name))
-      .filter((e) => fs.existsSync(path.join(PUBLIC_DIR, e.name, 'index.html'))).length
+      .map((e) => path.join(PUBLIC_DIR, e.name, 'index.html'))
+      .filter((file) => fs.existsSync(file) && !isNoindex(fs.readFileSync(file, 'utf8'))).length
 
     if (onDisk === 0) return // a repo with no capture yet has nothing to check
     const topLevel = routes.filter((r) => r.path !== '/' && r.path.lastIndexOf('/') === 0).length
