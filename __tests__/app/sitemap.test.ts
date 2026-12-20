@@ -86,6 +86,22 @@ describe('sitemap.ts', () => {
     expect(isNoindex('<meta name="description" content="noindex" /><p>noindex</p>')).toBe(false)
   })
 
+  it('reads the robots tag the way browsers do', () => {
+    // Spaces around "=" and unquoted values are valid HTML.
+    expect(isNoindex('<meta name = "robots" content = "noindex">')).toBe(true)
+    expect(isNoindex('<meta name=robots content=noindex>')).toBe(true)
+    expect(isNoindex('<meta name="Robots" content="NoIndex">')).toBe(true)
+    expect(isNoindex('<meta name="robots" content="none">')).toBe(true)
+    expect(isNoindex('<meta name="robots" data-x="a>b" content="noindex">')).toBe(true)
+    // "noindex" counts only as a directive in the content attribute.
+    expect(isNoindex('<meta name="robots" content="index, follow" data-note="noindex">')).toBe(
+      false
+    )
+    expect(isNoindex('<meta name="robots" content="max-snippet:-1, noindexable">')).toBe(false)
+    expect(isNoindex('<meta name="robots-note" content="noindex">')).toBe(false)
+    expect(isNoindex('<meta data-name="robots" content="noindex">')).toBe(false)
+  })
+
   // Discovery is what the first three tests are really asserting, and all of
   // them pass vacuously on an empty list. This is the case that fails when the
   // walk silently stops finding anything.
