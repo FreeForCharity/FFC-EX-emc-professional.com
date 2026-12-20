@@ -33,11 +33,15 @@ function isOldHost(url: string): boolean {
 for (const path of PAGES) {
   test(`clone page ${path} loads with the FFC footer`, async ({ page, baseURL }) => {
     const legacy: string[] = []
+    const outside: string[] = []
     const broken: string[] = []
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(String(e)))
     page.on('request', (r) => {
       if (isOldHost(r.url())) legacy.push(r.url())
+      if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== new URL(baseURL!).origin) {
+        outside.push(r.url())
+      }
     })
     page.on('response', (r) => {
       const kind = r.request().resourceType()
@@ -53,6 +57,8 @@ for (const path of PAGES) {
     await expect(page.locator('#ffc-standard-footer')).toContainText('Free For Charity')
     expect((await page.locator('body').innerText()).trim().length).toBeGreaterThan(20)
     expect(legacy).toEqual([])
+    // Every file a page needs is in this repo, so nothing loads from elsewhere.
+    expect(outside).toEqual([])
     expect(broken).toEqual([])
     // Reported, not asserted: a faithful copy keeps the live site's own JS
     // errors, and failing on those would block the copy for the original's bugs.

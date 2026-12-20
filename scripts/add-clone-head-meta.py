@@ -6,8 +6,7 @@ Content-Security-Policy <meta>, a theme-color, a web manifest link and a strict
 referrer policy on the home page. The Next.js pages get them from
 src/app/layout.tsx; the cloned pages never had them. This adds them, once, after
 <head>. The CSP allows what the copy actually loads: its own files, inline
-WordPress/Divi scripts and styles, and https images and video
-(images.unsplash.com, Gravatar). Idempotent.
+WordPress/Divi scripts and styles, and https images and video. Idempotent.
 
 Usage: python3 scripts/add-clone-head-meta.py [public_dir]
 """
