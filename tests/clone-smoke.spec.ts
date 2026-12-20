@@ -68,3 +68,12 @@ test('old /contact/ address forwards to /contact-2/', async ({ page }) => {
   await expect(page).toHaveURL(/\/contact-2\/$/)
   await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
 })
+
+// The comment form is hidden because a static site can't take comments, so the
+// Reply link under the sample comment would lead nowhere.
+test('the demo post shows no Reply link', async ({ page }) => {
+  await page.goto('/hello-world/')
+  const reply = page.locator('.comment-reply-link')
+  await expect(reply).toHaveCount(1)
+  await expect(reply).toBeHidden()
+})
