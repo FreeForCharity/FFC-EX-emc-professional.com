@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
             <strong>Privacy Policy</strong>
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 12-18-2026</em>
+            <em>Effective Date: 12-20-2026</em>
           </p>
 
           {/* Section 1 */}
@@ -77,107 +77,63 @@ export default function PrivacyPolicy() {
             </li>
           </ol>
 
+          {/*
+            Written for this site as it actually runs: a static copy of the
+            business's pages. It has no accounts, comment forms, sign-up forms,
+            payments, analytics or advertising (GTM_ID is empty). Revisit
+            sections 3 to 6 if any of those are added.
+          */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>3.1. Comments</strong>
+            This website has no accounts, sign-up forms, comment forms or online payments, and it
+            does not use analytics or advertising tracking. The information involved is:
+          </p>
+
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            <strong>3.1. When You Contact Us</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            When visitors leave comments on the site, we collect:
+            If you email or call us using the links on this site, we receive whatever you choose to
+            send or tell us, such as your name, email address, phone number and message. This
+            includes emails asking to join our mailing list.
           </p>
-          <ul className="list-disc list-inside space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Data from the comments form:</strong> This includes your name, email address,
-              website, and the comment itself.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>IP Address and Browser User Agent String:</strong> To assist with spam
-              detection and enhance security.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Gravatar Service:</strong> An anonymized string created from your email
-              address (also called a hash) may be provided to the Gravatar service to see if you are
-              using it. After approval of your comment, your profile picture (if available) is
-              visible to the public in the context of your comment. The Gravatar service privacy
-              policy is available here: Gravatar Privacy Policy
-            </li>
-          </ul>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.2. Media</strong>
+            <strong>3.2. Website Hosting</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            If you upload images to the website:
+            This site is hosted on GitHub Pages. Like any web server, GitHub records technical
+            details of each visit, such as your IP address, browser type and the pages requested, to
+            deliver and secure the site. We do not receive these logs. See the{' '}
+            <a
+              href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0062cc] underline"
+            >
+              GitHub General Privacy Statement
+            </a>
+            .
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Embedded Location Data:</strong> Please avoid uploading images with embedded
-              location data (EXIF GPS) included. Visitors can download and extract any location data
-              from images on the website.
-            </li>
-          </ul>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.3. Cookies</strong>
+            <strong>3.3. Content Loaded from Other Websites</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our website uses cookies to enhance your browsing experience:
+            If a page shows a picture that is stored on another website, such as Unsplash or
+            Gravatar, that website receives your IP address and browser details when your browser
+            loads the picture, and handles them under its own privacy policy.
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Comments Cookies:</strong> When you leave a comment, you may opt-in to saving
-              your name, email address, and website in cookies. These are for your convenience for
-              future comments and last for one year.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Login Cookies:</strong> When you log in, we set up cookies to save your login
-              information and screen display choices.
-              <ul className="list-disc list-inside ml-[1rem] mt-[4px] pb-[1em] space-y-[2px]">
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Login cookies last for two days.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Screen options cookies last for one year.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Selecting “Remember Me” extends login retention to two weeks.
-                </li>
-                <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-                  Logging out removes login cookies.
-                </li>
-              </ul>
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Temporary Cookies:</strong> Visiting our login page sets a temporary cookie to
-              determine if your browser accepts cookies. It contains no personal data and is
-              discarded when you close your browser.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Editing or Publishing Articles:</strong> This sets an additional cookie in
-              your browser, indicating the post ID of the article you just edited. It expires after
-              one day.
-            </li>
-          </ul>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.5. Embedded Content from Other Websites</strong>
+            <strong>3.4. Cookies</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Articles on this site may include embedded content (e.g., videos, images, articles).
-            Embedded content from other websites behaves as if you have visited the other website
-            directly. These websites may:
+            This site sets one cookie, which remembers your choice in the cookie notice. See our{' '}
+            <Link href="/cookie-policy" className="text-[#0062cc] underline">
+              Cookie Policy
+            </Link>
+            .
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Collect data about you.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">Use cookies.</li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Embed additional third-party tracking.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Monitor your interaction with the embedded content, including tracking your
-              interaction if you have an account and are logged in to that website.
-            </li>
-          </ul>
 
           {/* Section 4 */}
           <ol className="list-decimal list-inside pb-[1em]" start={4}>
@@ -187,29 +143,16 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We use the collected information for various purposes:
-          </p>
           <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Operate and Maintain Our Website:</strong> Ensuring smooth functionality
-              and user experience.
+              To reply to you and provide the information or services you ask for.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Improve Customer Service:</strong> Your information helps us respond to
-              your requests and support needs more efficiently.
+              To send you updates, if you ask to join our mailing list. You can ask us to stop at
+              any time.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Personalize User Experience:</strong> Understanding how our users utilize
-              the services and resources provided.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Process Transactions:</strong> Information provided during transactions is
-              used strictly for order processing.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>To Send Periodic Emails:</strong> Using the email address to send information
-              and updates pertaining to your interests.
+              To keep this website working and secure.
             </li>
           </ul>
 
@@ -222,24 +165,10 @@ export default function PrivacyPolicy() {
             </li>
           </ol>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We respect your privacy and do not sell, trade, or rent your personal identification
-            information to others. However:
+            We do not sell, trade or rent your personal information, and we do not share it for
+            advertising. Information is handled only by the services described in Section 3 as part
+            of providing this site, and we may disclose information if the law requires it.
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Service Providers:</strong> We may share your information with third-party
-              service providers to help us operate our website or administer activities on our
-              behalf, such as sending out newsletters or surveys.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Spam Detection Services:</strong> Visitor comments may be checked through
-              automated spam detection services.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Legal Obligations:</strong> We may disclose your information if required to do
-              so by law or in response to valid requests by public authorities.
-            </li>
-          </ul>
 
           {/* Section 6 */}
           <ol className="list-decimal list-inside pb-[1em]" start={6}>
@@ -249,32 +178,11 @@ export default function PrivacyPolicy() {
               </h2>
             </li>
           </ol>
-
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>6.1. Comments</strong>
+            We keep messages you send us for as long as we need them to help you and to keep
+            reasonable records, and then delete them. Hosting logs are kept by GitHub under its own
+            policies.
           </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Retention Period:</strong> Comments and their metadata are retained
-              indefinitely. This allows us to recognize and approve any follow-up comments
-              automatically.
-            </li>
-          </ul>
-
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>6.2. Registered Users</strong>
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>User Profiles:</strong> For users that register on our website, we store the
-              personal information provided in their user profile.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>User Rights:</strong> All users can see, edit, or delete their personal
-              information at any time (except for changing their username). Website administrators
-              can also view and edit this information.
-            </li>
-          </ul>
 
           {/* Section 7 */}
           <ol className="list-decimal list-inside pb-[1em]" start={7}>
@@ -339,8 +247,9 @@ export default function PrivacyPolicy() {
               needed.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Legitimate interests:</strong> Operating, securing, and improving this website
-              (for example, essential cookies and server logs), balanced against your rights.
+              <strong>Legitimate interests:</strong> Operating and securing this website (for
+              example, the cookie that remembers your choice, and server logs) and answering
+              messages you send us, balanced against your rights.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Legal obligation:</strong> Where processing is required to comply with
@@ -387,7 +296,7 @@ export default function PrivacyPolicy() {
             supplements the rest of this policy.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>We do not sell your personal information for money.</strong> {siteConfig.name}
+            <strong>We do not sell your personal information for money.</strong> {siteConfig.name}{' '}
             has never received, and does not receive, payment for your personal information, and has
             not done so in the preceding 12 months.
           </p>
@@ -443,27 +352,10 @@ export default function PrivacyPolicy() {
             </li>
           </ol>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We implement a variety of security measures to maintain the safety of your personal
-            information:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Secure Socket Layer (SSL) Technology:</strong> To encrypt sensitive
-              information transmitted online.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Access Controls:</strong> Limited access to your personal data to those
-              employees, agents, contractors, and other third parties who have a business need to
-              know.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Regular Security Audits:</strong> To identify and address potential
-              vulnerabilities.
-            </li>
-          </ul>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] italic">
-            However, please note that no method of transmission over the Internet or method of
-            electronic storage is 100% secure.
+            This site is served only over encrypted HTTPS connections and stores no personal data of
+            its own. We limit access to messages you send us to the people who need them to help
+            you. No method of transmission over the Internet or of electronic storage is 100%
+            secure.
           </p>
 
           {/* Section 11 */}
