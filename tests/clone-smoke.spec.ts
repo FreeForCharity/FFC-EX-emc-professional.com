@@ -4,6 +4,8 @@ import { test, expect } from '@playwright/test'
 const OLD_HOST = 'emc-professional.com'
 const PAGES: string[] = [
   '/',
+  '/author/globaladmin/',
+  '/category/uncategorized/',
   '/contact-2/',
   '/documents/',
   '/faqs/',
@@ -31,11 +33,15 @@ function isOldHost(url: string): boolean {
 for (const path of PAGES) {
   test(`clone page ${path} loads with the FFC footer`, async ({ page, baseURL }) => {
     const legacy: string[] = []
+    const outside: string[] = []
     const broken: string[] = []
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(String(e)))
     page.on('request', (r) => {
       if (isOldHost(r.url())) legacy.push(r.url())
+      if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== new URL(baseURL!).origin) {
+        outside.push(r.url())
+      }
     })
     page.on('response', (r) => {
       const kind = r.request().resourceType()
@@ -51,9 +57,29 @@ for (const path of PAGES) {
     await expect(page.locator('#ffc-standard-footer')).toContainText('Free For Charity')
     expect((await page.locator('body').innerText()).trim().length).toBeGreaterThan(20)
     expect(legacy).toEqual([])
+    // Every file a page needs is in this repo, so nothing loads from elsewhere.
+    expect(outside).toEqual([])
     expect(broken).toEqual([])
     // Reported, not asserted: a faithful copy keeps the live site's own JS
     // errors, and failing on those would block the copy for the original's bugs.
     for (const e of errors) test.info().annotations.push({ type: 'pageerror', description: e })
   })
 }
+
+// The live site redirects /contact/ to /contact-2/. GitHub Pages cannot
+// redirect, so public/contact/index.html forwards with a meta refresh. Old
+// links to /contact/ must keep reaching the contact page after DNS cutover.
+test('old /contact/ address forwards to /contact-2/', async ({ page }) => {
+  await page.goto('/contact/')
+  await expect(page).toHaveURL(/\/contact-2\/$/)
+  await expect(page.locator('#ffc-standard-footer')).toHaveCount(1)
+})
+
+// The comment form is hidden because a static site can't take comments, so the
+// Reply link under the sample comment would lead nowhere.
+test('the demo post shows no Reply link', async ({ page }) => {
+  await page.goto('/hello-world/')
+  const reply = page.locator('.comment-reply-link')
+  await expect(reply).toHaveCount(1)
+  await expect(reply).toBeHidden()
+})

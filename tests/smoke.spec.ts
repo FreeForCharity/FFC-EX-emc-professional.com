@@ -71,6 +71,16 @@ test.describe('Post-deploy smoke tests', () => {
     })
   }
 
+  // The live WordPress site redirects /contact/ to /contact-2/. GitHub Pages
+  // cannot redirect, so public/contact/index.html forwards with a meta refresh.
+  // Relative path so it resolves under the github.io project path too.
+  test('old contact/ address forwards to contact-2/', async ({ page }) => {
+    await page.goto('contact/')
+    await expect(page).toHaveURL(/\/contact-2\/$/)
+    // contact-2 has two <footer>s (WordPress's and FFC's), so target FFC's.
+    await expect(page.locator('#ffc-standard-footer')).toBeVisible()
+  })
+
   test('footer renders with all sections', async ({ page }) => {
     await page.goto('./')
 

@@ -153,6 +153,27 @@ describe('Policy page rendering', () => {
     expect(screen.getByText('Privacy Policy')).toBeInTheDocument()
   })
 
+  // The copy is static: no comments, accounts, uploads, payments or newsletter
+  // form. The policy must not describe features visitors cannot find here.
+  it('Privacy Policy describes only what this site does', () => {
+    const { container } = render(<PrivacyPage />)
+    const text = container.textContent ?? ''
+    expect(text).toContain('no accounts, sign-up forms, comment forms or online payments')
+    expect(text).toContain('This site sets one cookie')
+    expect(text).not.toMatch(
+      /log in|login|upload|leave comments|spam detection|process transactions|user profile/i
+    )
+  })
+
+  // JSX drops the line break after an expression, which once joined the name to
+  // the next word ("EMC Professionalhas never received").
+  it.each(pages)('$name keeps a space after the organization name', ({ Component }) => {
+    const { container } = render(<Component />)
+    expect(container.textContent).not.toMatch(
+      new RegExp(`${escapeForRegExp(siteConfig.name)}[a-z]`)
+    )
+  })
+
   it('Vulnerability Disclosure Policy renders heading', () => {
     render(<VulnDisclosurePage />)
     expect(

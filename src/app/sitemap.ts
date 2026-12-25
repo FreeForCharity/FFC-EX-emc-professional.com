@@ -12,7 +12,7 @@
 // version asserted in a unit test — the sitemap cannot silently fall behind
 // what is published — becomes structural here, because there is no second copy
 // of the truth to drift from.
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
@@ -34,9 +34,50 @@ export const PUBLIC_DIR = join(process.cwd(), 'public')
 // out of the sitemap.
 const NOT_A_PAGE_DIR = /^[._]/
 
+// A <meta> tag, letting quoted values contain ">", and one attribute inside it:
+// name, optional spaces around "=", then a double-quoted, single-quoted or
+// unquoted value.
+const META_TAG = /<meta\b(?:"[^"]*"|'[^']*'|[^"'>])*>/gi
+const ATTRIBUTE = /([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g
+
+// Text in the page that only looks like markup: HTML comments, and the contents
+// of <script> and <style> blocks. An unclosed one runs to the end of the page,
+// as in a browser.
+const NOT_MARKUP = /<!--[\s\S]*?(?:-->|$)|<(script|style)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi
+
+function attributesOf(tag: string): Map<string, string> {
+  const attributes = new Map<string, string>()
+  for (const [, name, double, single, bare] of tag.matchAll(ATTRIBUTE)) {
+    attributes.set(name.toLowerCase(), double ?? single ?? bare ?? '')
+  }
+  return attributes
+}
+
+/**
+ * Whether a captured page asks search engines not to index it. Listing such a
+ * page in the sitemap sends them a contradictory signal. Here that is the
+ * WordPress author archive and the /contact/ forwarding page.
+ *
+ * Only a real robots meta tag counts (not one inside a comment, script or
+ * style), and only the directives in its content attribute: "noindex", or
+ * "none", which means noindex and nofollow. Directives are meant to be
+ * comma-separated, but "noindex nofollow" is common, so spaces separate them
+ * too.
+ */
+export function isNoindex(html: string): boolean {
+  return (html.replace(NOT_MARKUP, '').match(META_TAG) ?? []).some((tag) => {
+    const attributes = attributesOf(tag)
+    if (attributes.get('name')?.trim().toLowerCase() !== 'robots') return false
+    return (attributes.get('content') ?? '')
+      .split(/[\s,]+/)
+      .some((directive) => ['noindex', 'none'].includes(directive.toLowerCase()))
+  })
+}
+
 /**
  * Every directory under public/ that owns an index.html, expressed as the URL
- * path a static host serves it at ('/', '/about-us', '/a/b').
+ * path a static host serves it at ('/', '/about-us', '/a/b'). Pages marked
+ * noindex are left out.
  */
 export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): string[] {
   // Typed explicitly rather than left to inference. TypeScript's evolving-`any`
@@ -55,7 +96,9 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
   const out: string[] = []
   for (const entry of entries) {
     if (entry.isFile() && entry.name === 'index.html') {
-      out.push(prefix === '' ? '/' : prefix)
+      if (!isNoindex(readFileSync(join(dir, entry.name), 'utf8'))) {
+        out.push(prefix === '' ? '/' : prefix)
+      }
     }
     if (entry.isDirectory()) {
       if (NOT_A_PAGE_DIR.test(entry.name)) continue

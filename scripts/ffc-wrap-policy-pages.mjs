@@ -23,7 +23,7 @@
  *
  *   node scripts/ffc-wrap-policy-pages.mjs [outDir]       (default: out)
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -209,10 +209,13 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\b[^>]*>/gi,
   );
   if (route) {
-    out = out.replace(
-      /<\/title>/i,
-      () => `</title><link rel="canonical" href="/${route}${depthOverride === 0 ? '' : '/'}">`,
+    // Keep the policy page's own absolute canonical (Next builds it from
+    // siteConfig.url + basePath); fall back to a root-relative one.
+    const own = /<link\b[^>]*rel=["']canonical["'][^>]*href=["'](https?:\/\/[^"']+)["']/i.exec(
+      String(policyHtml),
     );
+    const href = own ? own[1] : `/${route}${depthOverride === 0 ? '' : '/'}`;
+    out = out.replace(/<\/title>/i, () => `</title><link rel="canonical" href="${href}">`);
   }
   return out;
 }
@@ -226,7 +229,14 @@ export function isNextBuilt(html) {
 export function wrapPolicyPages(outDir) {
   const shellPath = join(outDir, 'index.html');
   if (!existsSync(shellPath)) return [];
-  const shell = readFileSync(shellPath, 'utf8');
+  // The home page marks Home as the current menu item; policy pages and the
+  // 404 are not Home, so drop that highlight from the shell.
+  const shell = readFileSync(shellPath, 'utf8')
+    .replace(/\saria-current=["']page["']/g, '')
+    .replace(
+      /\s(?:current-menu-item|current_page_item|current-menu-ancestor|current_page_ancestor)(?=[\s"])/g,
+      '',
+    );
   const done = [];
   for (const route of POLICY_ROUTES) {
     // trailingSlash: true exports route/index.html; the default exports
@@ -262,6 +272,12 @@ export function wrapPolicyPages(outDir) {
         done.push('404');
       }
     }
+  }
+  // Next also exports 404/index.html and _not-found/index.html. Pages serves
+  // those as 200 pages at /404/ and /_not-found/; 404.html is the real one.
+  for (const dir of ['404', '_not-found']) {
+    const p = join(outDir, dir);
+    if (existsSync(join(p, 'index.html'))) rmSync(p, { recursive: true, force: true });
   }
   return done;
 }
