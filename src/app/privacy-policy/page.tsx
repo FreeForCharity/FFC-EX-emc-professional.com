@@ -119,9 +119,9 @@ export default function PrivacyPolicy() {
             <strong>3.3. Content Loaded from Other Websites</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            If a page shows a picture that is stored on another website, such as Unsplash or
-            Gravatar, that website receives your IP address and browser details when your browser
-            loads the picture, and handles them under its own privacy policy.
+            The pictures, video and fonts on this site are stored with the site itself, so opening a
+            page does not contact any other website. If you follow a link to another website, that
+            website&apos;s own privacy policy applies.
           </p>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
