@@ -16,7 +16,7 @@ export default function TermsOfService() {
         <div className="aria-font">
           {/* Effective Date */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 11-20-2024</em>
+            <em>Effective Date: 12-25-2026</em>
           </p>
 
           {/* Main Title */}
@@ -56,30 +56,10 @@ export default function TermsOfService() {
             out in our Privacy Policy.
           </p>
 
-          {/* Eligibility */}
-          <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
-            Eligibility
-          </h1>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Our Services are available only to individuals who are at least 18 years old. By using
-            our Services, you represent and warrant that you are at least 18 years of age.
-          </p>
-
           {/* Use of Services */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
             Use of Services
           </h1>
-
-          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
-            Account Registration
-          </h2>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            To access certain features of our Services, you may be required to register for an
-            account. You agree to provide accurate, current, and complete information during the
-            registration process and to update such information to keep it accurate, current, and
-            complete. You are responsible for safeguarding your password and for any activities or
-            actions under your account.
-          </p>
 
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             Prohibited Activities
